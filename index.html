@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping List</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body class="bg-light p-5">
+
+  <div class="container">
+    <h2 class="mb-4">🛒 Shopping List</h2>
+
+    <!-- Input + Button -->
+    <div class="input-group mb-3">
+      <input type="text" id="itemInput" class="form-control" placeholder="Enter item">
+      <button id="addBtn" class="btn btn-primary">Add to Bag</button>
+    </div>
+
+    <!-- List -->
+    <ul id="shoppingList" class="list-group"></ul>
+  </div>
+
+  <script>
+    // Add Item
+    $("#addBtn").click(function() {
+      let item = $("#itemInput").val();
+
+      if(item !== "") {
+        $("#shoppingList").append(
+          `<li class="list-group-item d-flex justify-content-between align-items-center">
+            ${item}
+            <button class="btn btn-danger btn-sm deleteBtn">Delete</button>
+          </li>`
+        );
+
+        $("#itemInput").val(""); // clear input
+      }
+    });
+
+    // Delete Item (Important Part)
+    $(document).on("click", ".deleteBtn", function() {
+      $(this).parent().remove();
+    });
+  </script>
+
+</body>
+</html>
